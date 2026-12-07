@@ -15,7 +15,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://medasz.github.io/images/registers-overview.svg">
 <meta property="article:published_time" content="2026-11-05T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-11-26T15:25:08.741Z">
+<meta property="article:modified_time" content="2026-12-07T14:31:34.726Z">
 <meta property="article:author" content="Medasz">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://medasz.github.io/images/registers-overview.svg">
@@ -256,8 +256,8 @@
 <td>恢复寄存器<br>1. POPAD 会恢复 EDI、ESI、EBP、EBX、EDX、ECX、EAX。  <br>2. POPAD 会跳过保存的 ESP 槽位，不会直接恢复 ESP 的旧值。</td>
 </tr>
 <tr>
-<td></td>
-<td></td>
+<td>leave</td>
+<td>1.mov esp,ebp;释放当前函数的局部变量和栈空间，把esp拉回栈帧底部<br>2.pop ebp;弹出调用者保存的旧ebp，恢复上一层栈帧</td>
 </tr>
 </tbody></table>
 
