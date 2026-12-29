@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+    <!-- so meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="HandheldFriendly" content="True">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+    <meta name="description" content="恶意软件下载网络拓扑图 下载地址OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统官方网站：https:&#x2F;&#x2F;opnsense.org&#x2F;官方下载：https:&#x2F;&#x2F;opnsense.org&#x2F;download&#x2F; 安装OPNsense1.创建OPNsense虚拟机 创建虚拟机选择典型 操作系统选择其他 版本选择FreeBSD 配置选择4核4G 添加网络适配器，选择LAN区段，添加一">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VMware 恶意软件分析实验室搭建与验收记录">
+<meta property="og:url" content="https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/index.html">
+<meta property="og:site_name" content="Medasz">
+<meta property="og:description" content="恶意软件下载网络拓扑图 下载地址OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统官方网站：https:&#x2F;&#x2F;opnsense.org&#x2F;官方下载：https:&#x2F;&#x2F;opnsense.org&#x2F;download&#x2F; 安装OPNsense1.创建OPNsense虚拟机 创建虚拟机选择典型 操作系统选择其他 版本选择FreeBSD 配置选择4核4G 添加网络适配器，选择LAN区段，添加一">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://medasz.github.io/images/VMware-Network.png">
+<meta property="article:published_time" content="2026-12-29T00:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-29T16:23:07.982Z">
+<meta property="article:author" content="Medasz">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://medasz.github.io/images/VMware-Network.png">
+    
+    
+      
+        
+          <link rel="shortcut icon" href="/images/favicon.ico">
+        
+      
+      
+        
+          <link rel="icon" type="image/png" href="/images/favicon-192x192.png" sizes="192x192">
+        
+      
+      
+        
+          <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+        
+      
+    
+    <!-- title -->
+    <title>VMware 恶意软件分析实验室搭建与验收记录</title>
+    <!-- async scripts -->
+    <!-- Google Analytics -->
+
+
+    <!-- Umami Analytics -->
+
+
+    <!-- styles -->
+    
+<link rel="stylesheet" href="/css/style.css">
+
+    <!-- persian styles -->
+    
+    <!-- rss -->
+    
+    
+	<!-- mathjax -->
+	
+<meta name="generator" content="Hexo 7.2.0"></head>
+
+<body class="max-width mx-auto px3 ltr">
+    
+      <div id="header-post">
+  <a id="menu-icon" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="menu-icon-tablet" href="#" aria-label="目录"><i class="fa-solid fa-bars fa-lg"></i></a>
+  <a id="top-icon-tablet" href="#" aria-label="顶部" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');" style="display:none;"><i class="fa-solid fa-chevron-up fa-lg"></i></a>
+  <span id="menu">
+    <span id="nav">
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/medasz">项目</a></li><!--
+     --><!--
+       --><li><a href="/search/">搜索</a></li><!--
+     --><!--
+       --><li><a href="/cyber-radar/">全球网络安全态势雷达</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://agent.minority2310.com/models/">AI 模型信息收集</a></li><!--
+     -->
+      </ul>
+    </span>
+    <br/>
+    <span id="actions">
+      <ul>
+        
+        
+        <li><a class="icon" aria-label="下一篇" href="/2026/11/26/%E5%AE%89%E5%85%A8/%E5%9F%BA%E4%BA%8Eai%E7%9A%84%E8%87%AA%E4%B8%BB%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7/"><i class="fa-solid fa-chevron-right" aria-hidden="true" onmouseover="$('#i-next').toggle();" onmouseout="$('#i-next').toggle();"></i></a></li>
+        
+        <li><a class="icon" aria-label="返回顶部" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up" aria-hidden="true" onmouseover="$('#i-top').toggle();" onmouseout="$('#i-top').toggle();"></i></a></li>
+        <li><a class="icon" aria-label="分享文章" href="#"><i class="fa-solid fa-share-alt" aria-hidden="true" onmouseover="$('#i-share').toggle();" onmouseout="$('#i-share').toggle();" onclick="$('#share').toggle();return false;"></i></a></li>
+      </ul>
+      <span id="i-prev" class="info" style="display:none;">上一篇</span>
+      <span id="i-next" class="info" style="display:none;">下一篇</span>
+      <span id="i-top" class="info" style="display:none;">返回顶部</span>
+      <span id="i-share" class="info" style="display:none;">分享文章</span>
+    </span>
+    <br/>
+    <div id="share" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/"><i class="fab fa-facebook " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&text=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-twitter " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-linkedin " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&is_video=false&description=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-pinterest " aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=VMware 恶意软件分析实验室搭建与验收记录&body=Check out this article: https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/"><i class="fa-solid fa-envelope " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-get-pocket " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-reddit " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-stumbleupon " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-digg " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&name=VMware 恶意软件分析实验室搭建与验收记录&description="><i class="fab fa-tumblr " aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&t=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-hacker-news " aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+    
+    
+      <div id="toc">
+        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">恶意软件下载网络拓扑图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">2.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85OPNsense"><span class="toc-number">3.</span> <span class="toc-text">安装OPNsense</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%9B%E5%BB%BAOPNsense%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">3.1.</span> <span class="toc-text">1.创建OPNsense虚拟机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BB%99%E7%BD%91%E5%8F%A3%E5%91%BD%E5%90%8D"><span class="toc-number">3.2.</span> <span class="toc-text">2.给网口命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.3.</span> <span class="toc-text">3.安装操作系统</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E8%AE%BE%E7%BD%AELAN%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.4.</span> <span class="toc-text">4.设置LAN接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-ping%E7%99%BE%E5%BA%A6"><span class="toc-number">3.5.</span> <span class="toc-text">5.ping百度</span></a></li></ol></li></ol>
+      </div>
+    
+  </span>
+</div>
+
+    
+    <div class="content index py4 ">
+        
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+  <header>
+    
+    <h1 class="posttitle p-name" itemprop="name headline">
+        VMware 恶意软件分析实验室搭建与验收记录
+    </h1>
+
+
+
+    <div class="meta">
+      <span class="author p-author h-card" itemprop="author" itemscope itemtype="http://schema.org/Person">
+        <span class="p-name" itemprop="name">medasz</span>
+      </span>
+      
+    <div class="postdate">
+      
+        <time datetime="2026-12-29T00:00:00.000Z" class="dt-published" itemprop="datePublished">2026-12-29</time>
+        
+      
+    </div>
+
+
+      
+    <div class="article-category">
+        <i class="fa-solid fa-archive"></i>
+        <a class="category-link" href="/categories/%E5%AE%89%E5%85%A8/">安全</a>
+    </div>
+
+
+      
+
+    </div>
+  </header>
+  
+
+  <div class="content e-content" itemprop="articleBody">
+    <h3 id="恶意软件下载网络拓扑图"><a href="#恶意软件下载网络拓扑图" class="headerlink" title="恶意软件下载网络拓扑图"></a>恶意软件下载网络拓扑图</h3><p><img src="/images/VMware-Network.png"></p>
+<h3 id="下载地址"><a href="#下载地址" class="headerlink" title="下载地址"></a>下载地址</h3><p><strong>OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统</strong><br>官方网站：<a target="_blank" rel="noopener" href="https://opnsense.org/?utm_source=chatgpt.com">https://opnsense.org/</a><br>官方下载：<a target="_blank" rel="noopener" href="https://opnsense.org/download/?utm_source=chatgpt.com">https://opnsense.org/download/</a></p>
+<h3 id="安装OPNsense"><a href="#安装OPNsense" class="headerlink" title="安装OPNsense"></a>安装OPNsense</h3><h4 id="1-创建OPNsense虚拟机"><a href="#1-创建OPNsense虚拟机" class="headerlink" title="1.创建OPNsense虚拟机"></a>1.创建OPNsense虚拟机</h4><ol>
+<li>创建虚拟机选择<code>典型</code></li>
+<li>操作系统选择<code>其他</code></li>
+<li>版本选择<code>FreeBSD</code></li>
+<li>配置选择<code>4核4G</code></li>
+<li>添加网络适配器，选择<code>LAN区段</code>，添加一个网段<code>样本下载区</code></li>
+<li>添加网络适配器，选择<code>LAN区段</code>，添加一个网段<code>管理区</code></li>
+<li>开启虚拟机</li>
+</ol>
+<h4 id="2-给网口命名"><a href="#2-给网口命名" class="headerlink" title="2.给网口命名"></a>2.给网口命名</h4><ol>
+<li>命名<code>WAN</code>的名字</li>
+<li>命名<code>LAN</code>的名字</li>
+<li>命名完2个网口之后，输入<code>y</code>继续</li>
+</ol>
+<h4 id="3-安装操作系统"><a href="#3-安装操作系统" class="headerlink" title="3.安装操作系统"></a>3.安装操作系统</h4><ol>
+<li>默认登陆的用户名&#x2F;密码：<code>installer</code>&#x2F;<code>opnsense</code></li>
+<li>选择<code>Stripe - No Redundancy</code>，无冗余，充分利用磁盘空间</li>
+<li>选择<code>Continue with default keymap</code></li>
+<li><code>UFS</code>和<code>2FS</code>都看一下</li>
+<li>选择船创建虚拟机时候大小的磁盘</li>
+<li>最后选择<code>yes</code>进行安装</li>
+<li>安装完之后选择重启</li>
+<li>装好操作系统用户名&#x2F;密码：<code>root</code>&#x2F;<code>opnsense</code></li>
+</ol>
+<h4 id="4-设置LAN接口地址"><a href="#4-设置LAN接口地址" class="headerlink" title="4.设置LAN接口地址"></a>4.设置LAN接口地址</h4><ol>
+<li>选择接口序号</li>
+<li>设置静态地址，和网络掩码，其他都是<code>NO</code></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>选择需要配置的接口</strong><br><br>Enter the number of the interface to configure:</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>是否通过 DHCP 获取 IPv4 地址</strong><br><br>Configure IPv4 address LAN interface via DHCP?</td>
+<td>n</td>
+</tr>
+</tbody></table>
+<h4 id="5-ping百度"><a href="#5-ping百度" class="headerlink" title="5.ping百度"></a>5.ping百度</h4><ol>
+<li>选择<code>8</code>进入shell</li>
+<li><code>ping www.baidu.com</code></li>
+</ol>
+
+  </div>
+</article>
+
+
+
+        
+          <div id="footer-post-container">
+  <div id="footer-post">
+
+    <div id="nav-footer" style="display: none">
+      <ul>
+        
+          <li><a href="/">首页</a></li>
+        
+          <li><a href="/about/">关于</a></li>
+        
+          <li><a href="/archives/">归档</a></li>
+        
+          <li><a target="_blank" rel="noopener" href="https://github.com/medasz">项目</a></li>
+        
+          <li><a href="/search/">搜索</a></li>
+        
+          <li><a href="/cyber-radar/">全球网络安全态势雷达</a></li>
+        
+          <li><a target="_blank" rel="noopener" href="https://agent.minority2310.com/models/">AI 模型信息收集</a></li>
+        
+      </ul>
+    </div>
+
+    
+    
+      <div id="toc-footer" style="display: none">
+        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">恶意软件下载网络拓扑图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">2.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85OPNsense"><span class="toc-number">3.</span> <span class="toc-text">安装OPNsense</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%9B%E5%BB%BAOPNsense%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">3.1.</span> <span class="toc-text">1.创建OPNsense虚拟机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BB%99%E7%BD%91%E5%8F%A3%E5%91%BD%E5%90%8D"><span class="toc-number">3.2.</span> <span class="toc-text">2.给网口命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.3.</span> <span class="toc-text">3.安装操作系统</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E8%AE%BE%E7%BD%AELAN%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.4.</span> <span class="toc-text">4.设置LAN接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-ping%E7%99%BE%E5%BA%A6"><span class="toc-number">3.5.</span> <span class="toc-text">5.ping百度</span></a></li></ol></li></ol>
+      </div>
+    
+
+    <div id="share-footer" style="display: none">
+      <ul>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.facebook.com/sharer.php?u=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/"><i class="fab fa-facebook fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://twitter.com/share?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&text=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-twitter fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.linkedin.com/shareArticle?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-linkedin fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://pinterest.com/pin/create/bookmarklet/?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&is_video=false&description=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-pinterest fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" href="mailto:?subject=VMware 恶意软件分析实验室搭建与验收记录&body=Check out this article: https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/"><i class="fa-solid fa-envelope fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://getpocket.com/save?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-get-pocket fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://reddit.com/submit?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-reddit fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.stumbleupon.com/submit?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-stumbleupon fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://digg.com/submit?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&title=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-digg fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="http://www.tumblr.com/share/link?url=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&name=VMware 恶意软件分析实验室搭建与验收记录&description="><i class="fab fa-tumblr fa-lg" aria-hidden="true"></i></a></li>
+  <li><a class="icon" target="_blank" rel="noopener" href="https://news.ycombinator.com/submitlink?u=https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/&t=VMware 恶意软件分析实验室搭建与验收记录"><i class="fab fa-hacker-news fa-lg" aria-hidden="true"></i></a></li>
+</ul>
+
+    </div>
+
+    <div id="actions-footer">
+        <a id="menu" class="icon" href="#" onclick="$('#nav-footer').toggle();return false;"><i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i> 菜单</a>
+        
+          <a id="toc" class="icon" href="#" onclick="$('#toc-footer').toggle();return false;"><i class="fa-solid fa-list fa-lg" aria-hidden="true"></i> 目录</a>
+        
+        <a id="share" class="icon" href="#" onclick="$('#share-footer').toggle();return false;"><i class="fa-solid fa-share-alt fa-lg" aria-hidden="true"></i> 分享</a>
+        <a id="top" style="display:none" class="icon" href="#" onclick="$('html, body').animate({ scrollTop: 0 }, 'fast');"><i class="fa-solid fa-chevron-up fa-lg" aria-hidden="true"></i> 返回顶部</a>
+    </div>
+
+  </div>
+</div>
+
+        
+        <footer id="footer">
+  <div class="footer-left">
+    Copyright &copy;
+    
+    
+    2016-2026
+    Medasz
+  </div>
+  <div class="footer-right">
+    <nav>
+      <ul>
+        <!--
+       --><li><a href="/">首页</a></li><!--
+     --><!--
+       --><li><a href="/about/">关于</a></li><!--
+     --><!--
+       --><li><a href="/archives/">归档</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://github.com/medasz">项目</a></li><!--
+     --><!--
+       --><li><a href="/search/">搜索</a></li><!--
+     --><!--
+       --><li><a href="/cyber-radar/">全球网络安全态势雷达</a></li><!--
+     --><!--
+       --><li><a target="_blank" rel="noopener" href="https://agent.minority2310.com/models/">AI 模型信息收集</a></li><!--
+     -->
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+    </div>
+    <!-- styles -->
+
+
+
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" onload="this.onload=null;this.rel='stylesheet'"/>
+
+
+    <!-- jquery -->
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" crossorigin="anonymous"></script>
+
+
+
+
+<!-- clipboard -->
+
+  
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.7/clipboard.min.js" crossorigin="anonymous"></script>
+  
+  <script type="text/javascript">
+  $(function() {
+    // copy-btn HTML
+    var btn = "<span class=\"btn-copy tooltipped tooltipped-sw\" aria-label=\"复制到粘贴板！\">";
+    btn += '<i class="fa-regular fa-clone"></i>';
+    btn += '</span>';
+    // mount it!
+    $(".highlight table").before(btn);
+    var clip = new ClipboardJS('.btn-copy', {
+      text: function(trigger) {
+        return Array.from(trigger.nextElementSibling.querySelectorAll('.code')).reduce((str,it)=>str+it.innerText+'\n','')
+      }
+    });
+    clip.on('success', function(e) {
+      e.trigger.setAttribute('aria-label', "复制成功！");
+      e.clearSelection();
+    })
+  })
+  </script>
+
+
+<script src="/js/main.js"></script>
+
+<!-- search -->
+
+<!-- Baidu Analytics -->
+
+  <script type="text/javascript">
+        var _hmt = _hmt || [];
+        (function() {
+          var hm = document.createElement("script");
+          hm.src = "https://hm.baidu.com/hm.js?ef21a668a8c7819eae96c95a9a9f45d3";
+          var s = document.getElementsByTagName("script")[0];
+          s.parentNode.insertBefore(hm, s);
+        })();
+        </script>
+
+<!-- Cloudflare Analytics -->
+
+<!-- Disqus Comments -->
+
+<!-- utterances Comments -->
+
+</body>
+</html>

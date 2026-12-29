@@ -4,6 +4,25 @@
   
     
     <entry>
+      <title>VMware 恶意软件分析实验室搭建与验收记录</title>
+      <link href="/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/"/>
+      <url>/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/</url>
+      
+        <content type="html"><![CDATA[<h3 id="恶意软件下载网络拓扑图"><a href="#恶意软件下载网络拓扑图" class="headerlink" title="恶意软件下载网络拓扑图"></a>恶意软件下载网络拓扑图</h3><p><img src="/images/VMware-Network.png"></p><h3 id="下载地址"><a href="#下载地址" class="headerlink" title="下载地址"></a>下载地址</h3><p><strong>OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统</strong><br>官方网站：<a href="https://opnsense.org/?utm_source=chatgpt.com">https://opnsense.org/</a><br>官方下载：<a href="https://opnsense.org/download/?utm_source=chatgpt.com">https://opnsense.org/download/</a></p><h3 id="安装OPNsense"><a href="#安装OPNsense" class="headerlink" title="安装OPNsense"></a>安装OPNsense</h3><h4 id="1-创建OPNsense虚拟机"><a href="#1-创建OPNsense虚拟机" class="headerlink" title="1.创建OPNsense虚拟机"></a>1.创建OPNsense虚拟机</h4><ol><li>创建虚拟机选择<code>典型</code></li><li>操作系统选择<code>其他</code></li><li>版本选择<code>FreeBSD</code></li><li>配置选择<code>4核4G</code></li><li>添加网络适配器，选择<code>LAN区段</code>，添加一个网段<code>样本下载区</code></li><li>添加网络适配器，选择<code>LAN区段</code>，添加一个网段<code>管理区</code></li><li>开启虚拟机</li></ol><h4 id="2-给网口命名"><a href="#2-给网口命名" class="headerlink" title="2.给网口命名"></a>2.给网口命名</h4><ol><li>命名<code>WAN</code>的名字</li><li>命名<code>LAN</code>的名字</li><li>命名完2个网口之后，输入<code>y</code>继续</li></ol><h4 id="3-安装操作系统"><a href="#3-安装操作系统" class="headerlink" title="3.安装操作系统"></a>3.安装操作系统</h4><ol><li>默认登陆的用户名&#x2F;密码：<code>installer</code>&#x2F;<code>opnsense</code></li><li>选择<code>Stripe - No Redundancy</code>，无冗余，充分利用磁盘空间</li><li>选择<code>Continue with default keymap</code></li><li><code>UFS</code>和<code>2FS</code>都看一下</li><li>选择船创建虚拟机时候大小的磁盘</li><li>最后选择<code>yes</code>进行安装</li><li>安装完之后选择重启</li><li>装好操作系统用户名&#x2F;密码：<code>root</code>&#x2F;<code>opnsense</code></li></ol><h4 id="4-设置LAN接口地址"><a href="#4-设置LAN接口地址" class="headerlink" title="4.设置LAN接口地址"></a>4.设置LAN接口地址</h4><ol><li>选择接口序号</li><li>设置静态地址，和网络掩码，其他都是<code>NO</code></li></ol><table><thead><tr><th><strong>选择需要配置的接口</strong><br><br>Enter the number of the interface to configure:</th><th>1</th></tr></thead><tbody><tr><td><strong>是否通过 DHCP 获取 IPv4 地址</strong><br><br>Configure IPv4 address LAN interface via DHCP?</td><td>n</td></tr></tbody></table><h4 id="5-ping百度"><a href="#5-ping百度" class="headerlink" title="5.ping百度"></a>5.ping百度</h4><ol><li>选择<code>8</code>进入shell</li><li><code>ping www.baidu.com</code></li></ol>]]></content>
+      
+      
+      <categories>
+          
+          <category> 安全 </category>
+          
+      </categories>
+      
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>基于ai的自主渗透测试工具</title>
       <link href="/2026/11/26/%E5%AE%89%E5%85%A8/%E5%9F%BA%E4%BA%8Eai%E7%9A%84%E8%87%AA%E4%B8%BB%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7/"/>
       <url>/2026/11/26/%E5%AE%89%E5%85%A8/%E5%9F%BA%E4%BA%8Eai%E7%9A%84%E8%87%AA%E4%B8%BB%E6%B8%97%E9%80%8F%E6%B5%8B%E8%AF%95%E5%B7%A5%E5%85%B7/</url>
