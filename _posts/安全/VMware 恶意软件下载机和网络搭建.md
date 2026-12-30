@@ -9,21 +9,7 @@ categories: 安全
 ### 恶意软件下载网络拓扑图
 ![](/images/VMware-Network.png)
 
-```
-flowchart TD
-    A[VMware NAT] --> B[OPNsense]
-    A --> C[可信管理虚拟机]
-    C -->|MGMT 10.30.30.100| D[管理网络]
-    D -->|允许 TCP 443| B
-    E[Windows-Download] --> F[下载网络]
-    F -->|允许 DNS 53| B
-    F -.禁止管理访问.-> G[OPNsense Web GUI]
-    B --- G
-    style B fill:#d97706,color:#fff
-    style C fill:#16803d,color:#fff
-    style D fill:#16803d,color:#fff
-    style E fill:#b91c1c,color:#fff
-```
+![](/images/network.png)
 
 
 ### 下载地址
@@ -165,9 +151,30 @@ Set-NetIPInterface -InterfaceAlias "Internet" -Forwarding Disabled
 
 ### 2.配置防火墙
 #### 2.1创建别名
+##### 2.1.1创建拦截别名
 `防火墙`》`别名`点击`+`
 创建`BLOCK_INTERNAL`别名
 ![](/images/block_internal.png)
+
+##### 2.1.2创建可信汪涵测试别名
+在管理虚拟机进入：
+
+**防火墙 → 别名 → `+`**
+
+按照以下参数填写：
+
+|配置项|设置值|
+|---|---|
+|启用|勾选|
+|名称|`ALLOW_TEST_HTTPS`|
+|类型|主机（Host(s)）|
+|内容|`www.microsoft.com`|
+|统计|勾选|
+|描述|可信 HTTPS 测试目标|
+
+注意，这里类型选择**主机**，可以直接填写域名，不需要填写 `https://`。
+
+OPNsense 会定期解析域名并更新对应的 IP 地址，默认刷新间隔为 300 秒。
 
 #### 2.2创建规则
 `防火墙`》`规则`》`LAN`
@@ -235,8 +242,43 @@ Set-NetIPInterface -InterfaceAlias "Internet" -Forwarding Disabled
 |网关|None|
 |描述|Allow MGMT HTTPS|
 
+
+##### 2.2.5创建 HTTPS 放行规则
+进入 **防火墙 → 规则**，点击 `+`。
+
+|配置项|设置值|
+|---|---|
+|启用|勾选|
+|描述|`Allow Test HTTPS`|
+|接口|LAN|
+|快速|勾选|
+|操作|通过|
+|方向|进|
+|版本|IPv4|
+|协议|TCP|
+|源|单个主机或网络|
+|源地址|`10.10.10.113/32`|
+|源端口|any|
+|目标|`ALLOW_TEST_HTTPS`|
+|目标端口|HTTPS (443)|
+|日志|勾选|
+|网关|None|
+
+下载机目前使用 DHCP，建议后续添加静态租约，避免其 IP 地址变化。
+
 #### 2.3调整规则顺序
-![](/images/rule_xun.png)
+|规则|接口|动作|状态|
+|---|---|---|---|
+|Allow LAN DNS|LAN|🟢 放行|正确|
+|Block Internal Networks|LAN|🔴 阻止|正确|
+|Block IPv6|LAN|🔴 阻止|正确|
+|Default allow LAN IPv4|LAN|已禁用|正确|
+|Default allow LAN IPv6|LAN|已禁用|正确|
+|Allow MGMT HTTPS|MGMT|🟢 放行|正确|
+|Allow Test HTTPS|LAN|🟢 放行|正确|
+
+
+
 #### 2.4分配新接口
 `接口`》`分配`点击`+`新增接口
 
