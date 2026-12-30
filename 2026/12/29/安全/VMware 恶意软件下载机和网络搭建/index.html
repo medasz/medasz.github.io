@@ -6,14 +6,15 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="HandheldFriendly" content="True">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
-    <meta name="description" content="恶意软件下载网络拓扑图 12345678910111213flowchart TD    A[VMware NAT] --&gt; B[OPNsense]    A --&gt; C[可信管理虚拟机]    C --&gt;|MGMT 10.30.30.100| D[管理网络]    D --&gt;|允许 TCP 443| B    E[Windows-Download] --&gt; F[下载">
+    <meta name="description" content="恶意软件下载网络拓扑图  下载地址OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统官方网站：https:&#x2F;&#x2F;opnsense.org&#x2F;官方下载：https:&#x2F;&#x2F;opnsense.org&#x2F;download&#x2F; 安装OPNsense1.创建OPNsense虚拟机 创建虚拟机选择典型 操作系统选择其他 版本选择FreeBSD 配置选择4核4G 添加网络适配器，选择LAN区段，添加">
 <meta property="og:type" content="article">
 <meta property="og:title" content="VMware 恶意软件分析实验室搭建与验收记录">
 <meta property="og:url" content="https://medasz.github.io/2026/12/29/%E5%AE%89%E5%85%A8/VMware%20%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E6%9C%BA%E5%92%8C%E7%BD%91%E7%BB%9C%E6%90%AD%E5%BB%BA/index.html">
 <meta property="og:site_name" content="Medasz">
-<meta property="og:description" content="恶意软件下载网络拓扑图 12345678910111213flowchart TD    A[VMware NAT] --&gt; B[OPNsense]    A --&gt; C[可信管理虚拟机]    C --&gt;|MGMT 10.30.30.100| D[管理网络]    D --&gt;|允许 TCP 443| B    E[Windows-Download] --&gt; F[下载">
+<meta property="og:description" content="恶意软件下载网络拓扑图  下载地址OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统官方网站：https:&#x2F;&#x2F;opnsense.org&#x2F;官方下载：https:&#x2F;&#x2F;opnsense.org&#x2F;download&#x2F; 安装OPNsense1.创建OPNsense虚拟机 创建虚拟机选择典型 操作系统选择其他 版本选择FreeBSD 配置选择4核4G 添加网络适配器，选择LAN区段，添加">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://medasz.github.io/images/VMware-Network.png">
+<meta property="og:image" content="https://medasz.github.io/images/network.png">
 <meta property="og:image" content="https://medasz.github.io/images/netwok_wan.png">
 <meta property="og:image" content="https://medasz.github.io/images/LAN.png">
 <meta property="og:image" content="https://medasz.github.io/images/deployment_type.png">
@@ -21,9 +22,8 @@
 <meta property="og:image" content="https://medasz.github.io/images/rule_total.png">
 <meta property="og:image" content="https://medasz.github.io/images/Pasted_image_20261230224220.png">
 <meta property="og:image" content="https://medasz.github.io/images/rule_block_2.png">
-<meta property="og:image" content="https://medasz.github.io/images/rule_xun.png">
 <meta property="article:published_time" content="2026-12-29T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-30T15:32:38.916Z">
+<meta property="article:modified_time" content="2026-12-30T15:44:09.964Z">
 <meta property="article:author" content="Medasz">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://medasz.github.io/images/VMware-Network.png">
@@ -128,7 +128,7 @@
     
     
       <div id="toc">
-        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">恶意软件下载网络拓扑图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">2.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85OPNsense"><span class="toc-number">3.</span> <span class="toc-text">安装OPNsense</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%9B%E5%BB%BAOPNsense%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">3.1.</span> <span class="toc-text">1.创建OPNsense虚拟机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BB%99%E7%BD%91%E5%8F%A3%E5%91%BD%E5%90%8D"><span class="toc-number">3.2.</span> <span class="toc-text">2.给网口命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.3.</span> <span class="toc-text">3.安装操作系统</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E8%AE%BE%E7%BD%AE%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.4.</span> <span class="toc-text">4.设置下载网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E8%AE%BE%E7%BD%AE%E7%AE%A1%E7%90%86%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.5.</span> <span class="toc-text">5.设置管理网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-ping%E7%99%BE%E5%BA%A6"><span class="toc-number">3.6.</span> <span class="toc-text">6.ping百度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E4%B8%8B%E8%BD%BD%E6%9C%BA"><span class="toc-number">4.</span> <span class="toc-text">安装&#x2F;配置下载机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%BD%91%E7%BB%9C%E9%80%82%E9%85%8D%E5%99%A8%E9%80%89%E6%8B%A9LAN%EF%BC%8C%E9%80%89%E6%8B%A9%E6%A0%B7%E6%9C%AC%E4%B8%8B%E8%BD%BD%E5%8C%BA"><span class="toc-number">4.1.</span> <span class="toc-text">1.网络适配器选择LAN，选择样本下载区</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%85%B3%E9%97%AD-Windows-%E4%B8%8B%E8%BD%BD%E6%9C%BA%E4%B8%8E%E5%AE%BF%E4%B8%BB%E6%9C%BA%E7%9A%84%E5%85%B1%E4%BA%AB"><span class="toc-number">4.2.</span> <span class="toc-text">2.关闭 Windows 下载机与宿主机的共享</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99%E7%AE%A1%E7%90%86%E6%9C%BA"><span class="toc-number">5.</span> <span class="toc-text">安装&#x2F;配置防火墙管理机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E4%B8%A4%E5%9D%97%E7%BD%91%E5%8D%A1%E4%B9%8B%E9%97%B4%E8%BD%AC%E5%8F%91"><span class="toc-number">5.1.</span> <span class="toc-text">1.禁止两块网卡之间转发</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OPNsense%E9%98%B2%E7%81%AB%E5%A2%99%E9%9A%94%E7%A6%BB%E9%85%8D%E7%BD%AE"><span class="toc-number">6.</span> <span class="toc-text">OPNsense防火墙隔离配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%85%8D%E7%BD%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E5%90%91%E5%AF%BC"><span class="toc-number">7.</span> <span class="toc-text">1.配置初始化向导</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1General-Information%E9%85%8D%E7%BD%AE"><span class="toc-number">7.1.</span> <span class="toc-text">1.1General Information配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2Network-WAN"><span class="toc-number">7.2.</span> <span class="toc-text">1.2Network[WAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3Network-LAN"><span class="toc-number">7.3.</span> <span class="toc-text">1.3Network[LAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4Deployment-type"><span class="toc-number">7.4.</span> <span class="toc-text">1.4Deployment type</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99"><span class="toc-number">8.</span> <span class="toc-text">2.配置防火墙</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-1%E5%88%9B%E5%BB%BA%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.</span> <span class="toc-text">2.1创建别名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99"><span class="toc-number">8.2.</span> <span class="toc-text">2.2创建规则</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-1%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%80%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E6%94%BE%E8%A1%8CDNS"><span class="toc-number">8.2.1.</span> <span class="toc-text">2.2.1创建第一条规则：放行DNS</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-2%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%BA%8C%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2%E5%86%85%E9%83%A8%E7%BD%91%E7%BB%9C%E8%AE%BF%E9%97%AE"><span class="toc-number">8.2.2.</span> <span class="toc-text">2.2.2创建第二条规则：阻止内部网络访问</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-3%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%89%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2IPv6"><span class="toc-number">8.2.3.</span> <span class="toc-text">2.2.3创建第三条规则：阻止IPv6</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-4%E5%88%9B%E5%BB%BA%E7%AC%AC4%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9AMGMT"><span class="toc-number">8.2.4.</span> <span class="toc-text">2.2.4创建第4条规则：MGMT</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3%E8%B0%83%E6%95%B4%E8%A7%84%E5%88%99%E9%A1%BA%E5%BA%8F"><span class="toc-number">8.3.</span> <span class="toc-text">2.3调整规则顺序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4%E5%88%86%E9%85%8D%E6%96%B0%E6%8E%A5%E5%8F%A3"><span class="toc-number">8.4.</span> <span class="toc-text">2.4分配新接口</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5%E5%85%B3%E9%97%ADLAN%E9%98%B2%E9%94%81%E5%AE%9A%E8%A7%84%E5%88%99"><span class="toc-number">8.5.</span> <span class="toc-text">2.5关闭LAN防锁定规则</span></a></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">恶意软件下载网络拓扑图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">2.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85OPNsense"><span class="toc-number">3.</span> <span class="toc-text">安装OPNsense</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%9B%E5%BB%BAOPNsense%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">3.1.</span> <span class="toc-text">1.创建OPNsense虚拟机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BB%99%E7%BD%91%E5%8F%A3%E5%91%BD%E5%90%8D"><span class="toc-number">3.2.</span> <span class="toc-text">2.给网口命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.3.</span> <span class="toc-text">3.安装操作系统</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E8%AE%BE%E7%BD%AE%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.4.</span> <span class="toc-text">4.设置下载网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E8%AE%BE%E7%BD%AE%E7%AE%A1%E7%90%86%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.5.</span> <span class="toc-text">5.设置管理网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-ping%E7%99%BE%E5%BA%A6"><span class="toc-number">3.6.</span> <span class="toc-text">6.ping百度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E4%B8%8B%E8%BD%BD%E6%9C%BA"><span class="toc-number">4.</span> <span class="toc-text">安装&#x2F;配置下载机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%BD%91%E7%BB%9C%E9%80%82%E9%85%8D%E5%99%A8%E9%80%89%E6%8B%A9LAN%EF%BC%8C%E9%80%89%E6%8B%A9%E6%A0%B7%E6%9C%AC%E4%B8%8B%E8%BD%BD%E5%8C%BA"><span class="toc-number">4.1.</span> <span class="toc-text">1.网络适配器选择LAN，选择样本下载区</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%85%B3%E9%97%AD-Windows-%E4%B8%8B%E8%BD%BD%E6%9C%BA%E4%B8%8E%E5%AE%BF%E4%B8%BB%E6%9C%BA%E7%9A%84%E5%85%B1%E4%BA%AB"><span class="toc-number">4.2.</span> <span class="toc-text">2.关闭 Windows 下载机与宿主机的共享</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99%E7%AE%A1%E7%90%86%E6%9C%BA"><span class="toc-number">5.</span> <span class="toc-text">安装&#x2F;配置防火墙管理机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E4%B8%A4%E5%9D%97%E7%BD%91%E5%8D%A1%E4%B9%8B%E9%97%B4%E8%BD%AC%E5%8F%91"><span class="toc-number">5.1.</span> <span class="toc-text">1.禁止两块网卡之间转发</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OPNsense%E9%98%B2%E7%81%AB%E5%A2%99%E9%9A%94%E7%A6%BB%E9%85%8D%E7%BD%AE"><span class="toc-number">6.</span> <span class="toc-text">OPNsense防火墙隔离配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%85%8D%E7%BD%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E5%90%91%E5%AF%BC"><span class="toc-number">7.</span> <span class="toc-text">1.配置初始化向导</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1General-Information%E9%85%8D%E7%BD%AE"><span class="toc-number">7.1.</span> <span class="toc-text">1.1General Information配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2Network-WAN"><span class="toc-number">7.2.</span> <span class="toc-text">1.2Network[WAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3Network-LAN"><span class="toc-number">7.3.</span> <span class="toc-text">1.3Network[LAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4Deployment-type"><span class="toc-number">7.4.</span> <span class="toc-text">1.4Deployment type</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99"><span class="toc-number">8.</span> <span class="toc-text">2.配置防火墙</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-1%E5%88%9B%E5%BB%BA%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.</span> <span class="toc-text">2.1创建别名</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-1-1%E5%88%9B%E5%BB%BA%E6%8B%A6%E6%88%AA%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.1.</span> <span class="toc-text">2.1.1创建拦截别名</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-1-2%E5%88%9B%E5%BB%BA%E5%8F%AF%E4%BF%A1%E6%B1%AA%E6%B6%B5%E6%B5%8B%E8%AF%95%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.2.</span> <span class="toc-text">2.1.2创建可信汪涵测试别名</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99"><span class="toc-number">8.2.</span> <span class="toc-text">2.2创建规则</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-1%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%80%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E6%94%BE%E8%A1%8CDNS"><span class="toc-number">8.2.1.</span> <span class="toc-text">2.2.1创建第一条规则：放行DNS</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-2%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%BA%8C%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2%E5%86%85%E9%83%A8%E7%BD%91%E7%BB%9C%E8%AE%BF%E9%97%AE"><span class="toc-number">8.2.2.</span> <span class="toc-text">2.2.2创建第二条规则：阻止内部网络访问</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-3%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%89%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2IPv6"><span class="toc-number">8.2.3.</span> <span class="toc-text">2.2.3创建第三条规则：阻止IPv6</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-4%E5%88%9B%E5%BB%BA%E7%AC%AC4%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9AMGMT"><span class="toc-number">8.2.4.</span> <span class="toc-text">2.2.4创建第4条规则：MGMT</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-5%E5%88%9B%E5%BB%BA-HTTPS-%E6%94%BE%E8%A1%8C%E8%A7%84%E5%88%99"><span class="toc-number">8.2.5.</span> <span class="toc-text">2.2.5创建 HTTPS 放行规则</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3%E8%B0%83%E6%95%B4%E8%A7%84%E5%88%99%E9%A1%BA%E5%BA%8F"><span class="toc-number">8.3.</span> <span class="toc-text">2.3调整规则顺序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4%E5%88%86%E9%85%8D%E6%96%B0%E6%8E%A5%E5%8F%A3"><span class="toc-number">8.4.</span> <span class="toc-text">2.4分配新接口</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5%E5%85%B3%E9%97%ADLAN%E9%98%B2%E9%94%81%E5%AE%9A%E8%A7%84%E5%88%99"><span class="toc-number">8.5.</span> <span class="toc-text">2.5关闭LAN防锁定规则</span></a></li></ol></li></ol>
       </div>
     
   </span>
@@ -174,9 +174,7 @@
 
   <div class="content e-content" itemprop="articleBody">
     <h3 id="恶意软件下载网络拓扑图"><a href="#恶意软件下载网络拓扑图" class="headerlink" title="恶意软件下载网络拓扑图"></a>恶意软件下载网络拓扑图</h3><p><img src="/images/VMware-Network.png"></p>
-<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    A[VMware NAT] --&gt; B[OPNsense]</span><br><span class="line">    A --&gt; C[可信管理虚拟机]</span><br><span class="line">    C --&gt;|MGMT 10.30.30.100| D[管理网络]</span><br><span class="line">    D --&gt;|允许 TCP 443| B</span><br><span class="line">    E[Windows-Download] --&gt; F[下载网络]</span><br><span class="line">    F --&gt;|允许 DNS 53| B</span><br><span class="line">    F -.禁止管理访问.-&gt; G[OPNsense Web GUI]</span><br><span class="line">    B --- G</span><br><span class="line">    style B fill:#d97706,color:#fff</span><br><span class="line">    style C fill:#16803d,color:#fff</span><br><span class="line">    style D fill:#16803d,color:#fff</span><br><span class="line">    style E fill:#b91c1c,color:#fff</span><br></pre></td></tr></table></figure>
-
-
+<p><img src="/images/network.png"></p>
 <h3 id="下载地址"><a href="#下载地址" class="headerlink" title="下载地址"></a>下载地址</h3><p><strong>OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统</strong><br>官方网站：<a target="_blank" rel="noopener" href="https://opnsense.org/?utm_source=chatgpt.com">https://opnsense.org/</a><br>官方下载：<a target="_blank" rel="noopener" href="https://opnsense.org/download/?utm_source=chatgpt.com">https://opnsense.org/download/</a></p>
 <h3 id="安装OPNsense"><a href="#安装OPNsense" class="headerlink" title="安装OPNsense"></a>安装OPNsense</h3><h4 id="1-创建OPNsense虚拟机"><a href="#1-创建OPNsense虚拟机" class="headerlink" title="1.创建OPNsense虚拟机"></a>1.创建OPNsense虚拟机</h4><ol>
 <li>创建虚拟机选择<code>典型</code></li>
@@ -374,7 +372,44 @@
 <h4 id="1-2Network-WAN"><a href="#1-2Network-WAN" class="headerlink" title="1.2Network[WAN]"></a>1.2Network[WAN]</h4><p><img src="/images/netwok_wan.png"></p>
 <h4 id="1-3Network-LAN"><a href="#1-3Network-LAN" class="headerlink" title="1.3Network[LAN]"></a>1.3Network[LAN]</h4><p><img src="/images/LAN.png"></p>
 <h4 id="1-4Deployment-type"><a href="#1-4Deployment-type" class="headerlink" title="1.4Deployment type"></a>1.4Deployment type</h4><p><img src="/images/deployment_type.png"></p>
-<h3 id="2-配置防火墙"><a href="#2-配置防火墙" class="headerlink" title="2.配置防火墙"></a>2.配置防火墙</h3><h4 id="2-1创建别名"><a href="#2-1创建别名" class="headerlink" title="2.1创建别名"></a>2.1创建别名</h4><p><code>防火墙</code>》<code>别名</code>点击<code>+</code><br>创建<code>BLOCK_INTERNAL</code>别名<br><img src="/images/block_internal.png"></p>
+<h3 id="2-配置防火墙"><a href="#2-配置防火墙" class="headerlink" title="2.配置防火墙"></a>2.配置防火墙</h3><h4 id="2-1创建别名"><a href="#2-1创建别名" class="headerlink" title="2.1创建别名"></a>2.1创建别名</h4><h5 id="2-1-1创建拦截别名"><a href="#2-1-1创建拦截别名" class="headerlink" title="2.1.1创建拦截别名"></a>2.1.1创建拦截别名</h5><p><code>防火墙</code>》<code>别名</code>点击<code>+</code><br>创建<code>BLOCK_INTERNAL</code>别名<br><img src="/images/block_internal.png"></p>
+<h5 id="2-1-2创建可信汪涵测试别名"><a href="#2-1-2创建可信汪涵测试别名" class="headerlink" title="2.1.2创建可信汪涵测试别名"></a>2.1.2创建可信汪涵测试别名</h5><p>在管理虚拟机进入：</p>
+<p><strong>防火墙 → 别名 → <code>+</code></strong></p>
+<p>按照以下参数填写：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>设置值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启用</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td>名称</td>
+<td><code>ALLOW_TEST_HTTPS</code></td>
+</tr>
+<tr>
+<td>类型</td>
+<td>主机（Host(s)）</td>
+</tr>
+<tr>
+<td>内容</td>
+<td><code>www.microsoft.com</code></td>
+</tr>
+<tr>
+<td>统计</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td>描述</td>
+<td>可信 HTTPS 测试目标</td>
+</tr>
+</tbody></table>
+<p>注意，这里类型选择<strong>主机</strong>，可以直接填写域名，不需要填写 <code>https://</code>。</p>
+<p>OPNsense 会定期解析域名并更新对应的 IP 地址，默认刷新间隔为 300 秒。</p>
 <h4 id="2-2创建规则"><a href="#2-2创建规则" class="headerlink" title="2.2创建规则"></a>2.2创建规则</h4><p><code>防火墙</code>》<code>规则</code>》<code>LAN</code><br>最终规则：<br><img src="/images/rule_total.png"></p>
 <h5 id="2-2-1创建第一条规则：放行DNS"><a href="#2-2-1创建第一条规则：放行DNS" class="headerlink" title="2.2.1创建第一条规则：放行DNS"></a>2.2.1创建第一条规则：放行DNS</h5><p><img src="/images/Pasted_image_20261230224220.png"></p>
 <h5 id="2-2-2创建第二条规则：阻止内部网络访问"><a href="#2-2-2创建第二条规则：阻止内部网络访问" class="headerlink" title="2.2.2创建第二条规则：阻止内部网络访问"></a>2.2.2创建第二条规则：阻止内部网络访问</h5><table>
@@ -617,7 +652,128 @@
 <td>Allow MGMT HTTPS</td>
 </tr>
 </tbody></table>
-<h4 id="2-3调整规则顺序"><a href="#2-3调整规则顺序" class="headerlink" title="2.3调整规则顺序"></a>2.3调整规则顺序</h4><p><img src="/images/rule_xun.png"></p>
+<h5 id="2-2-5创建-HTTPS-放行规则"><a href="#2-2-5创建-HTTPS-放行规则" class="headerlink" title="2.2.5创建 HTTPS 放行规则"></a>2.2.5创建 HTTPS 放行规则</h5><p>进入 <strong>防火墙 → 规则</strong>，点击 <code>+</code>。</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>设置值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>启用</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td>描述</td>
+<td><code>Allow Test HTTPS</code></td>
+</tr>
+<tr>
+<td>接口</td>
+<td>LAN</td>
+</tr>
+<tr>
+<td>快速</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td>操作</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>方向</td>
+<td>进</td>
+</tr>
+<tr>
+<td>版本</td>
+<td>IPv4</td>
+</tr>
+<tr>
+<td>协议</td>
+<td>TCP</td>
+</tr>
+<tr>
+<td>源</td>
+<td>单个主机或网络</td>
+</tr>
+<tr>
+<td>源地址</td>
+<td><code>10.10.10.113/32</code></td>
+</tr>
+<tr>
+<td>源端口</td>
+<td>any</td>
+</tr>
+<tr>
+<td>目标</td>
+<td><code>ALLOW_TEST_HTTPS</code></td>
+</tr>
+<tr>
+<td>目标端口</td>
+<td>HTTPS (443)</td>
+</tr>
+<tr>
+<td>日志</td>
+<td>勾选</td>
+</tr>
+<tr>
+<td>网关</td>
+<td>None</td>
+</tr>
+</tbody></table>
+<p>下载机目前使用 DHCP，建议后续添加静态租约，避免其 IP 地址变化。</p>
+<h4 id="2-3调整规则顺序"><a href="#2-3调整规则顺序" class="headerlink" title="2.3调整规则顺序"></a>2.3调整规则顺序</h4><table>
+<thead>
+<tr>
+<th>规则</th>
+<th>接口</th>
+<th>动作</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Allow LAN DNS</td>
+<td>LAN</td>
+<td>🟢 放行</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>Block Internal Networks</td>
+<td>LAN</td>
+<td>🔴 阻止</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>Block IPv6</td>
+<td>LAN</td>
+<td>🔴 阻止</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>Default allow LAN IPv4</td>
+<td>LAN</td>
+<td>已禁用</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>Default allow LAN IPv6</td>
+<td>LAN</td>
+<td>已禁用</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>Allow MGMT HTTPS</td>
+<td>MGMT</td>
+<td>🟢 放行</td>
+<td>正确</td>
+</tr>
+<tr>
+<td>Allow Test HTTPS</td>
+<td>LAN</td>
+<td>🟢 放行</td>
+<td>正确</td>
+</tr>
+</tbody></table>
 <h4 id="2-4分配新接口"><a href="#2-4分配新接口" class="headerlink" title="2.4分配新接口"></a>2.4分配新接口</h4><p><code>接口</code>》<code>分配</code>点击<code>+</code>新增接口</p>
 <table>
 <thead>
@@ -772,7 +928,7 @@
     
     
       <div id="toc-footer" style="display: none">
-        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">恶意软件下载网络拓扑图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">2.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85OPNsense"><span class="toc-number">3.</span> <span class="toc-text">安装OPNsense</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%9B%E5%BB%BAOPNsense%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">3.1.</span> <span class="toc-text">1.创建OPNsense虚拟机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BB%99%E7%BD%91%E5%8F%A3%E5%91%BD%E5%90%8D"><span class="toc-number">3.2.</span> <span class="toc-text">2.给网口命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.3.</span> <span class="toc-text">3.安装操作系统</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E8%AE%BE%E7%BD%AE%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.4.</span> <span class="toc-text">4.设置下载网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E8%AE%BE%E7%BD%AE%E7%AE%A1%E7%90%86%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.5.</span> <span class="toc-text">5.设置管理网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-ping%E7%99%BE%E5%BA%A6"><span class="toc-number">3.6.</span> <span class="toc-text">6.ping百度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E4%B8%8B%E8%BD%BD%E6%9C%BA"><span class="toc-number">4.</span> <span class="toc-text">安装&#x2F;配置下载机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%BD%91%E7%BB%9C%E9%80%82%E9%85%8D%E5%99%A8%E9%80%89%E6%8B%A9LAN%EF%BC%8C%E9%80%89%E6%8B%A9%E6%A0%B7%E6%9C%AC%E4%B8%8B%E8%BD%BD%E5%8C%BA"><span class="toc-number">4.1.</span> <span class="toc-text">1.网络适配器选择LAN，选择样本下载区</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%85%B3%E9%97%AD-Windows-%E4%B8%8B%E8%BD%BD%E6%9C%BA%E4%B8%8E%E5%AE%BF%E4%B8%BB%E6%9C%BA%E7%9A%84%E5%85%B1%E4%BA%AB"><span class="toc-number">4.2.</span> <span class="toc-text">2.关闭 Windows 下载机与宿主机的共享</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99%E7%AE%A1%E7%90%86%E6%9C%BA"><span class="toc-number">5.</span> <span class="toc-text">安装&#x2F;配置防火墙管理机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E4%B8%A4%E5%9D%97%E7%BD%91%E5%8D%A1%E4%B9%8B%E9%97%B4%E8%BD%AC%E5%8F%91"><span class="toc-number">5.1.</span> <span class="toc-text">1.禁止两块网卡之间转发</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OPNsense%E9%98%B2%E7%81%AB%E5%A2%99%E9%9A%94%E7%A6%BB%E9%85%8D%E7%BD%AE"><span class="toc-number">6.</span> <span class="toc-text">OPNsense防火墙隔离配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%85%8D%E7%BD%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E5%90%91%E5%AF%BC"><span class="toc-number">7.</span> <span class="toc-text">1.配置初始化向导</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1General-Information%E9%85%8D%E7%BD%AE"><span class="toc-number">7.1.</span> <span class="toc-text">1.1General Information配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2Network-WAN"><span class="toc-number">7.2.</span> <span class="toc-text">1.2Network[WAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3Network-LAN"><span class="toc-number">7.3.</span> <span class="toc-text">1.3Network[LAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4Deployment-type"><span class="toc-number">7.4.</span> <span class="toc-text">1.4Deployment type</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99"><span class="toc-number">8.</span> <span class="toc-text">2.配置防火墙</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-1%E5%88%9B%E5%BB%BA%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.</span> <span class="toc-text">2.1创建别名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99"><span class="toc-number">8.2.</span> <span class="toc-text">2.2创建规则</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-1%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%80%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E6%94%BE%E8%A1%8CDNS"><span class="toc-number">8.2.1.</span> <span class="toc-text">2.2.1创建第一条规则：放行DNS</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-2%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%BA%8C%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2%E5%86%85%E9%83%A8%E7%BD%91%E7%BB%9C%E8%AE%BF%E9%97%AE"><span class="toc-number">8.2.2.</span> <span class="toc-text">2.2.2创建第二条规则：阻止内部网络访问</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-3%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%89%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2IPv6"><span class="toc-number">8.2.3.</span> <span class="toc-text">2.2.3创建第三条规则：阻止IPv6</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-4%E5%88%9B%E5%BB%BA%E7%AC%AC4%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9AMGMT"><span class="toc-number">8.2.4.</span> <span class="toc-text">2.2.4创建第4条规则：MGMT</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3%E8%B0%83%E6%95%B4%E8%A7%84%E5%88%99%E9%A1%BA%E5%BA%8F"><span class="toc-number">8.3.</span> <span class="toc-text">2.3调整规则顺序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4%E5%88%86%E9%85%8D%E6%96%B0%E6%8E%A5%E5%8F%A3"><span class="toc-number">8.4.</span> <span class="toc-text">2.4分配新接口</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5%E5%85%B3%E9%97%ADLAN%E9%98%B2%E9%94%81%E5%AE%9A%E8%A7%84%E5%88%99"><span class="toc-number">8.5.</span> <span class="toc-text">2.5关闭LAN防锁定规则</span></a></li></ol></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E5%9B%BE"><span class="toc-number">1.</span> <span class="toc-text">恶意软件下载网络拓扑图</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%8B%E8%BD%BD%E5%9C%B0%E5%9D%80"><span class="toc-number">2.</span> <span class="toc-text">下载地址</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85OPNsense"><span class="toc-number">3.</span> <span class="toc-text">安装OPNsense</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%9B%E5%BB%BAOPNsense%E8%99%9A%E6%8B%9F%E6%9C%BA"><span class="toc-number">3.1.</span> <span class="toc-text">1.创建OPNsense虚拟机</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%BB%99%E7%BD%91%E5%8F%A3%E5%91%BD%E5%90%8D"><span class="toc-number">3.2.</span> <span class="toc-text">2.给网口命名</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%AE%89%E8%A3%85%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F"><span class="toc-number">3.3.</span> <span class="toc-text">3.安装操作系统</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E8%AE%BE%E7%BD%AE%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.4.</span> <span class="toc-text">4.设置下载网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E8%AE%BE%E7%BD%AE%E7%AE%A1%E7%90%86%E7%BD%91%E7%BB%9C%E6%8E%A5%E5%8F%A3%E5%9C%B0%E5%9D%80"><span class="toc-number">3.5.</span> <span class="toc-text">5.设置管理网络接口地址</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-ping%E7%99%BE%E5%BA%A6"><span class="toc-number">3.6.</span> <span class="toc-text">6.ping百度</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E4%B8%8B%E8%BD%BD%E6%9C%BA"><span class="toc-number">4.</span> <span class="toc-text">安装&#x2F;配置下载机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%BD%91%E7%BB%9C%E9%80%82%E9%85%8D%E5%99%A8%E9%80%89%E6%8B%A9LAN%EF%BC%8C%E9%80%89%E6%8B%A9%E6%A0%B7%E6%9C%AC%E4%B8%8B%E8%BD%BD%E5%8C%BA"><span class="toc-number">4.1.</span> <span class="toc-text">1.网络适配器选择LAN，选择样本下载区</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%85%B3%E9%97%AD-Windows-%E4%B8%8B%E8%BD%BD%E6%9C%BA%E4%B8%8E%E5%AE%BF%E4%B8%BB%E6%9C%BA%E7%9A%84%E5%85%B1%E4%BA%AB"><span class="toc-number">4.2.</span> <span class="toc-text">2.关闭 Windows 下载机与宿主机的共享</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%89%E8%A3%85-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99%E7%AE%A1%E7%90%86%E6%9C%BA"><span class="toc-number">5.</span> <span class="toc-text">安装&#x2F;配置防火墙管理机</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E7%A6%81%E6%AD%A2%E4%B8%A4%E5%9D%97%E7%BD%91%E5%8D%A1%E4%B9%8B%E9%97%B4%E8%BD%AC%E5%8F%91"><span class="toc-number">5.1.</span> <span class="toc-text">1.禁止两块网卡之间转发</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#OPNsense%E9%98%B2%E7%81%AB%E5%A2%99%E9%9A%94%E7%A6%BB%E9%85%8D%E7%BD%AE"><span class="toc-number">6.</span> <span class="toc-text">OPNsense防火墙隔离配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E9%85%8D%E7%BD%AE%E5%88%9D%E5%A7%8B%E5%8C%96%E5%90%91%E5%AF%BC"><span class="toc-number">7.</span> <span class="toc-text">1.配置初始化向导</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-1General-Information%E9%85%8D%E7%BD%AE"><span class="toc-number">7.1.</span> <span class="toc-text">1.1General Information配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-2Network-WAN"><span class="toc-number">7.2.</span> <span class="toc-text">1.2Network[WAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-3Network-LAN"><span class="toc-number">7.3.</span> <span class="toc-text">1.3Network[LAN]</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-4Deployment-type"><span class="toc-number">7.4.</span> <span class="toc-text">1.4Deployment type</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%85%8D%E7%BD%AE%E9%98%B2%E7%81%AB%E5%A2%99"><span class="toc-number">8.</span> <span class="toc-text">2.配置防火墙</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#2-1%E5%88%9B%E5%BB%BA%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.</span> <span class="toc-text">2.1创建别名</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-1-1%E5%88%9B%E5%BB%BA%E6%8B%A6%E6%88%AA%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.1.</span> <span class="toc-text">2.1.1创建拦截别名</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-1-2%E5%88%9B%E5%BB%BA%E5%8F%AF%E4%BF%A1%E6%B1%AA%E6%B6%B5%E6%B5%8B%E8%AF%95%E5%88%AB%E5%90%8D"><span class="toc-number">8.1.2.</span> <span class="toc-text">2.1.2创建可信汪涵测试别名</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-2%E5%88%9B%E5%BB%BA%E8%A7%84%E5%88%99"><span class="toc-number">8.2.</span> <span class="toc-text">2.2创建规则</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-1%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%80%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E6%94%BE%E8%A1%8CDNS"><span class="toc-number">8.2.1.</span> <span class="toc-text">2.2.1创建第一条规则：放行DNS</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-2%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%BA%8C%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2%E5%86%85%E9%83%A8%E7%BD%91%E7%BB%9C%E8%AE%BF%E9%97%AE"><span class="toc-number">8.2.2.</span> <span class="toc-text">2.2.2创建第二条规则：阻止内部网络访问</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-3%E5%88%9B%E5%BB%BA%E7%AC%AC%E4%B8%89%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9A%E9%98%BB%E6%AD%A2IPv6"><span class="toc-number">8.2.3.</span> <span class="toc-text">2.2.3创建第三条规则：阻止IPv6</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-4%E5%88%9B%E5%BB%BA%E7%AC%AC4%E6%9D%A1%E8%A7%84%E5%88%99%EF%BC%9AMGMT"><span class="toc-number">8.2.4.</span> <span class="toc-text">2.2.4创建第4条规则：MGMT</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-2-5%E5%88%9B%E5%BB%BA-HTTPS-%E6%94%BE%E8%A1%8C%E8%A7%84%E5%88%99"><span class="toc-number">8.2.5.</span> <span class="toc-text">2.2.5创建 HTTPS 放行规则</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-3%E8%B0%83%E6%95%B4%E8%A7%84%E5%88%99%E9%A1%BA%E5%BA%8F"><span class="toc-number">8.3.</span> <span class="toc-text">2.3调整规则顺序</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-4%E5%88%86%E9%85%8D%E6%96%B0%E6%8E%A5%E5%8F%A3"><span class="toc-number">8.4.</span> <span class="toc-text">2.4分配新接口</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-5%E5%85%B3%E9%97%ADLAN%E9%98%B2%E9%94%81%E5%AE%9A%E8%A7%84%E5%88%99"><span class="toc-number">8.5.</span> <span class="toc-text">2.5关闭LAN防锁定规则</span></a></li></ol></li></ol>
       </div>
     
 
