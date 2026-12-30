@@ -79,3 +79,89 @@ categories: 安全
 |Hardware → USB Controller|移除|
 |Hardware → Display → Accelerate 3D graphics|取消勾选|
 ### OPNsense防火墙隔离配置
+### 1.配置初初始化向导
+<div style="background:#181818; color:#e0e0e0; padding:24px; border-radius:12px; border:1px solid #333; max-width:520px; font-family:sans-serif;">
+  <div style="margin-bottom:16px;">
+    <label style="font-size:13px; color:#bbb;">Hostname (主机名)</label>
+    <input value="OPNsense" disabled style="width:100%; margin-top:6px; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;" />
+  </div>
+  <div style="margin-bottom:16px;">
+    <label style="font-size:13px; color:#bbb;">Domain (域名)</label>
+    <input value="internal" disabled style="width:100%; margin-top:6px; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;" />
+  </div>
+  <div style="margin-bottom:16px;">
+    <label style="font-size:13px; color:#bbb;">Language (语言)</label>
+    <input value="Chinese (Simplified)" disabled style="width:100%; margin-top:6px; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;" />
+  </div>
+  <div style="margin-bottom:16px;">
+    <label style="font-size:13px; color:#bbb;">Timezone (时区)</label>
+    <input value="Asia/Shanghai" disabled style="width:100%; margin-top:6px; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;" />
+  </div>
+  <div style="margin-bottom:16px;">
+    <label style="font-size:13px; color:#bbb;">DNS Servers (DNS 服务器)</label>
+    <textarea disabled rows="2" style="width:100%; margin-top:6px; padding:10px; background:#222; color:#fff; border:1px solid #444; border-radius:6px; box-sizing:border-box;">1.1.1.1
+8.8.8.8</textarea>
+  </div>
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <label><input type="checkbox" disabled /> Override DNS</label>
+    <span style="font-size:13px; color:#aaa;">取消勾选</span>
+  </div>
+  <hr style="border:none; border-top:1px solid #333; margin:16px 0;" />
+  <div style="font-weight:bold; margin-bottom:12px;">DNS [Unbound]</div>
+  <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+    <label style="color:#4caf50;"><input type="checkbox" checked disabled /> Enable Resolver</label>
+    <span style="font-size:13px; color:#aaa;">勾选</span>
+  </div>
+  <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+    <label style="color:#4caf50;"><input type="checkbox" checked disabled /> Enable DNSSEC Support</label>
+    <span style="font-size:13px; color:#aaa;">建议勾选</span>
+  </div>
+  <div style="display:flex; justify-content:space-between;">
+    <label><input type="checkbox" disabled /> Harden DNSSEC data</label>
+    <span style="font-size:13px; color:#aaa;">暂不勾选</span>
+  </div>
+</div>
+
+| 配置项                                                     |                                 值 / 状态 |
+| :------------------------------------------------------ | -------------------------------------: |
+| ☐ **Disable WAN**                                       |                                    不勾选 |
+| Type (连接类型)                                             |                               `DHCP` ▼ |
+| MAC (spoofed)                                           |                                   `留空` |
+| MTU                                                     |                                   `留空` |
+| MSS                                                     |                                   `留空` |
+| DHCP hostname                                           |                                   `留空` |
+| **Default policies (默认策略)**                             |                                        |
+| ☐ **Block RFC1918 Private Networks**<br>阻止 RFC1918 私有网络 | <span style="color:orange">取消勾选</span> |
+| ☐ **Block bogon networks**<br>阻止特殊及未分配网络                | <span style="color:orange">取消勾选</span> |
+![[Pasted image 20261230212458.png]]
+#### 1.创建需要禁止访问的网络地址集合
+##### 1.1创建点击`防火墙`-》`别名`，点击`+`
+### **Alias 配置参数**
+
+Name（名称）
+
+BLOCK_INTERNAL
+
+Type（类型）
+
+Network(s)
+
+Content（内容）
+
+10.0.0.0/8
+
+172.16.0.0/12
+
+192.168.0.0/16
+
+169.254.0.0/16
+
+100.64.0.0/10
+
+198.18.0.0/15
+
+Description（描述）
+
+禁止访问内部及特殊用途网络
+
+点击 `保存`，然后点击 `应用`。
