@@ -8,6 +8,24 @@ categories: 安全
 ---
 ### 恶意软件下载网络拓扑图
 ![](/images/VMware-Network.png)
+
+```
+flowchart TD
+    A[VMware NAT] --> B[OPNsense]
+    A --> C[可信管理虚拟机]
+    C -->|MGMT 10.30.30.100| D[管理网络]
+    D -->|允许 TCP 443| B
+    E[Windows-Download] --> F[下载网络]
+    F -->|允许 DNS 53| B
+    F -.禁止管理访问.-> G[OPNsense Web GUI]
+    B --- G
+    style B fill:#d97706,color:#fff
+    style C fill:#16803d,color:#fff
+    style D fill:#16803d,color:#fff
+    style E fill:#b91c1c,color:#fff
+```
+
+
 ### 下载地址
 **OPNsense 是一个基于 FreeBSD 的开源防火墙和软路由操作系统**
 官方网站：[https://opnsense.org/](https://opnsense.org/?utm_source=chatgpt.com)
@@ -78,6 +96,18 @@ categories: 安全
 |Options → Guest Isolation → Enable copy and paste|取消勾选|
 |Hardware → USB Controller|移除|
 |Hardware → Display → Accelerate 3D graphics|取消勾选|
+
+### 安装/配置防火墙管理机
+#### 1.禁止两块网卡之间转发
+建议将两块网卡分别重命名为：
+- `Internet`：原来的 NAT 网卡。
+- `MGMT`：新增的管理网卡。
+以管理员身份执行：
+```
+Set-NetIPInterface -InterfaceAlias "MGMT" -Forwarding Disabled
+Set-NetIPInterface -InterfaceAlias "Internet" -Forwarding Disabled
+```
+
 ### OPNsense防火墙隔离配置
 ### 1.配置初始化向导
 #### 1.1General Information配置
@@ -123,6 +153,7 @@ categories: 安全
   </div>
 </div>
 
+
 #### 1.2Network\[WAN\]
 ![](/images/netwok_wan.png)
 
@@ -133,33 +164,125 @@ categories: 安全
 ![](/images/deployment_type.png)
 
 ### 2.配置防火墙
-##### 1.1创建点击`防火墙`-》`别名`，点击`+`
-### **Alias 配置参数**
+#### 2.1创建别名
+`防火墙`》`别名`点击`+`
+创建`BLOCK_INTERNAL`别名
+![](/images/block_internal.png)
 
-Name（名称）
+#### 2.2创建规则
+`防火墙`》`规则`》`LAN`
+最终规则：
+![](/images/rule_total.png)
+##### 2.2.1创建第一条规则：放行DNS
+![](/images/Pasted_image_20261230224220.png)
 
-BLOCK_INTERNAL
+##### 2.2.2创建第二条规则：阻止内部网络访问
 
-Type（类型）
+|配置项|应设置为|当前状态|
+|---|---|---|
+|高级模式|关闭|正确|
+|启用|勾选|正确|
+|分类|留空|正确|
+|描述|Block Internal Networks|正确|
+|反转接口|不勾选|正确|
+|接口|LAN|正确|
+|快速|勾选|正确|
+|操作|**阻止（Block）**|需要修改|
+|方向|进|正确|
+|版本|IPv4|正确|
+|协议|any|正确|
+|反转源|不勾选|正确|
+|源|**LAN network**|需要修改|
+|源端口|any|正确|
+![](/images/rule_block_2.png)
 
-Network(s)
+##### 2.2.3创建第三条规则：阻止IPv6
+|配置项|当前值|检查结果|
+|---|---|---|
+|启用|已勾选||
+|描述|Block IPv6||
+|接口|LAN||
+|快速|已勾选||
+|操作|阻止||
+|方向|进||
+|版本|IPv6||
+|协议|any||
+|源|any||
+|源端口|any||
+|目标|any||
+|目标端口|any||
+|反转源及目标|未勾选||
+|日志|已勾选||
+|网关|None||
 
-Content（内容）
+##### 2.2.4创建第4条规则：MGMT
+|配置项|当前值|
+|---|---|
+|反转接口|未勾选|
+|接口|MGMT|
+|快速|已勾选|
+|操作|通过|
+|方向|进|
+|版本|IPv4|
+|协议|TCP|
+|反转源|未勾选|
+|源|10.30.30.100/32|
+|源端口|any|
+|反转目标|未勾选|
+|目标|MGMT地址|
+|目标端口|HTTPS (443)|
+|日志|已勾选|
+|网关|None|
+|描述|Allow MGMT HTTPS|
 
-10.0.0.0/8
+#### 2.3调整规则顺序
+![](/images/rule_xun.png)
+#### 2.4分配新接口
+`接口`》`分配`点击`+`新增接口
 
-172.16.0.0/12
+|配置项|设置值|
+|---|---|
+|标识符|系统自动分配|
+|锁定|可以保持勾选|
+|描述|`MGMT`|
+|设备|**em2（00:0c:29:49:05:8e）**|
 
-192.168.0.0/16
 
-169.254.0.0/16
+配置管理接口
+点击`接口[MGMT]`
 
-100.64.0.0/10
 
-198.18.0.0/15
+|配置项|设置|
+|---|---|
+|启用接口|✅ 勾选|
+|防止接口删除|✅ 勾选|
+|标识符|opt1|
+|设备|em2|
+|描述|MGMT|
+|阻止私有网络|不勾选|
+|拦截 bogon 网络|不勾选|
+|IPv4 配置类型|**静态 IPv4**|
+|IPv6 配置类型|None|
+|MAC 地址|留空|
+|混杂模式|不勾选|
+|MTU|留空|
+|MSS|留空|
+|速度和双工|默认|
+|动态网关策略|不勾选|
+|IPv4 地址|`10.30.30.1`|
+|子网掩码长度|`24`|
+|IPv4网关|`None`|
 
-Description（描述）
 
-禁止访问内部及特殊用途网络
+#### 2.5关闭LAN防锁定规则
+**防火墙 → 设置 → 高级（Firewall → Settings → Advanced）**
 
-点击 `保存`，然后点击 `应用`。
+找到以下选项。
+
+|配置项|设置|
+|---|---|
+|Disable anti-lockout（禁用防锁定）|✅ 勾选|
+
+这个选项的含义是取消系统自动生成的 LAN 管理放行规则，使管理访问由自定义防火墙规则控制
+
+
