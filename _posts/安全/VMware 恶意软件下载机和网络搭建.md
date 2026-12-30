@@ -122,12 +122,16 @@ categories: 安全
     <span style="font-size:13px; color:#aaa;">暂不勾选</span>
   </div>
 </div>
+
 #### 1.2Network\[WAN\]
 ![](/images/netwok_wan.png)
+
 #### 1.3Network\[LAN\]
 ![](/images/LAN.png)
+
 #### 1.4Deployment type
 ![](/images/deployment_type.png)
+
 ### 2.配置防火墙
 ##### 1.1创建点击`防火墙`-》`别名`，点击`+`
 ### **Alias 配置参数**
