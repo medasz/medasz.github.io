@@ -79,7 +79,8 @@ categories: 安全
 |Hardware → USB Controller|移除|
 |Hardware → Display → Accelerate 3D graphics|取消勾选|
 ### OPNsense防火墙隔离配置
-### 1.配置初初始化向导
+### 1.配置初始化向导
+#### 1.1General Information配置
 <div style="background:#181818; color:#e0e0e0; padding:24px; border-radius:12px; border:1px solid #333; max-width:520px; font-family:sans-serif;">
   <div style="margin-bottom:16px;">
     <label style="font-size:13px; color:#bbb;">Hostname (主机名)</label>
@@ -121,20 +122,13 @@ categories: 安全
     <span style="font-size:13px; color:#aaa;">暂不勾选</span>
   </div>
 </div>
-
-| 配置项                                                     |                                 值 / 状态 |
-| :------------------------------------------------------ | -------------------------------------: |
-| ☐ **Disable WAN**                                       |                                    不勾选 |
-| Type (连接类型)                                             |                               `DHCP` ▼ |
-| MAC (spoofed)                                           |                                   `留空` |
-| MTU                                                     |                                   `留空` |
-| MSS                                                     |                                   `留空` |
-| DHCP hostname                                           |                                   `留空` |
-| **Default policies (默认策略)**                             |                                        |
-| ☐ **Block RFC1918 Private Networks**<br>阻止 RFC1918 私有网络 | <span style="color:orange">取消勾选</span> |
-| ☐ **Block bogon networks**<br>阻止特殊及未分配网络                | <span style="color:orange">取消勾选</span> |
-![[Pasted image 20261230212458.png]]
-#### 1.创建需要禁止访问的网络地址集合
+#### 1.2Network\[WAN\]
+![](/images/netwok_wan.png)
+#### 1.3Network\[LAN\]
+![](/images/LAN.png)
+#### 1.4Deployment type
+![](/images/deployment_type.png)
+### 2.配置防火墙
 ##### 1.1创建点击`防火墙`-》`别名`，点击`+`
 ### **Alias 配置参数**
 
